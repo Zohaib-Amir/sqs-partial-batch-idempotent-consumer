@@ -1,0 +1,24 @@
+{
+  "name": "sqs-partial-batch-idempotent-consumer",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Lambda SQS consumer that reports partial batch failures and applies each message once, with a Postgres idempotency key written in the same transaction as the side effect.",
+  "type": "module",
+  "engines": {
+    "node": "^20.19.0 || ^22.12.0 || >=24.0.0"
+  },
+  "scripts": {
+    "test": "tsc --noEmit && vitest run",
+    "replay": "tsx src/replay.ts"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "0.6.3"
+  },
+  "devDependencies": {
+    "@types/aws-lambda": "8.10.165",
+    "@types/node": "22.20.8",
+    "tsx": "4.23.16",
+    "typescript": "7.1.2",
+    "vitest": "4.1.12"
+  }
+}
